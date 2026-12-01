@@ -68,13 +68,9 @@
   .text-rotator-line {
     @apply absolute left-0 top-0 block w-full leading-tight;
     opacity: 0;
-    animation: text-rotator-cycle 15s ease-in-out infinite;
+    /* --n (line count) and --i (line index) are set inline: one 3s slot per line. */
+    animation: text-rotator-cycle calc(var(--n) * 3s) ease-in-out calc(var(--i) * 3s) infinite;
   }
-
-  .text-rotator-line:nth-child(2) { animation-delay: 3s; }
-  .text-rotator-line:nth-child(3) { animation-delay: 6s; }
-  .text-rotator-line:nth-child(4) { animation-delay: 9s; }
-  .text-rotator-line:nth-child(5) { animation-delay: 12s; }
 
   @media (prefers-reduced-motion: reduce) {
     .text-rotator-line {
@@ -89,8 +85,9 @@
   }
 }
 
+/* ponytail: percentages fit 7 lines (each visible within 1/7 of the cycle); retune if the chain count changes. */
 @keyframes text-rotator-cycle {
   0% { opacity: 0; transform: translateY(0.25em); }
-  3%, 15% { opacity: 1; transform: translateY(0); }
-  19%, 100% { opacity: 0; transform: translateY(-0.25em); }
+  2%, 10.5% { opacity: 1; transform: translateY(0); }
+  13.5%, 100% { opacity: 0; transform: translateY(-0.25em); }
 }

@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const scope = [
+  {
+    title: 'CashScript contracts',
+    copy: 'Every function of every contract in scope, line by line, at a pinned commit.',
+  },
+  {
+    title: 'Contract systems',
+    copy: 'How contracts authenticate each other through sidecars, threads, and token identity, and which transaction topologies that allows.',
+  },
+  {
+    title: 'CashTokens logic',
+    copy: 'Token category and capability checks, NFT commitments, fungible amounts, minting authority, and burns.',
+  },
+  {
+    title: 'Value flow',
+    copy: 'Where every satoshi and token goes on every spending path, and whether supply and reserves still add up.',
+  },
+  {
+    title: 'Builders and docs',
+    copy: 'Transaction builders, tests, and documentation, where they bear on contract behaviour.',
+  },
+];
+
+const method = [
+  {
+    title: 'Topology from the code',
+    copy: 'Line-by-line review of every contract function, with the transaction topology re-derived from the code rather than taken from the docs.',
+  },
+  {
+    title: 'Covenant hazard checklist',
+    copy: 'Output constraints, token identity and capability, encoding, time, value flow, liveness, deployment, and accounting.',
+  },
+  {
+    title: 'Invariant pass',
+    copy: 'Every arithmetic line restated, and the supply and reserve identities tested on every path.',
+  },
+  {
+    title: 'Proof of concept',
+    copy: "Exploitable findings are demonstrated with an attack transaction executed on libauth's Bitcoin Cash VM with CashTokens validation.",
+  },
+  {
+    title: 'Fix verification',
+    copy: 'Each fix is re-reviewed on the revised commit, re-running the original attack where one exists, across as many review passes as the fixes need.',
+  },
+];
+
+const hazards = [
+  ['Token substitution', 'Amounts summed without checking the token category, so foreign tokens count as the real thing.'],
+  ['Unconstrained outputs', 'Change, fee, or return outputs left out of the checks, letting value or minting NFTs escape.'],
+  ['Position assumptions', 'Inputs outside the range a contract inspects, spent without ever being measured.'],
+  ['Identity by commitment', 'A thread or anchor authenticated by category and commitment, but not by the script that locks it.'],
+  ['Unlocking vs. locking bytecode', 'Authorisation that compares attacker-supplied unlocking bytecode instead of locking bytecode.'],
+  ['Value-flow leaks', 'Fees or interest deducted from a UTXO without enforcing where they are paid.'],
+  ['VM limits', 'Operation-cost and size budgets that leave large positions impossible to redeem or liquidate.'],
+  ['Fragmentation', 'Cheap transactions that split supply or custody into dust UTXOs and price out later operations.'],
+];
+
+const reports = [
+  { name: 'FundTokens', copy: 'Fixed-basket fund tokens. CashScript 0.14, CashTokens.', href: '/audits/fundtokens.pdf' },
+  { name: 'ParyonUSD', copy: 'BCH-native stablecoin protocol. CashScript.', href: '/audits/paryonusd.pdf' },
+];
+---
+
+<BaseLayout
+  title="Bitcoin Cash & CashScript Smart Contract Audits | Sighash Labs"
+  description="Sighash Labs audits CashScript and CashTokens smart contracts on Bitcoin Cash: covenant and transaction-topology review, invariant checks, and proof-of-concept exploits."
+>
+  <section class="mx-auto max-w-5xl px-6 pt-28 pb-16 sm:pt-36">
+    <p class="label">Bitcoin Cash · CashScript · CashTokens</p>
+    <h1 class="mt-8 max-w-3xl text-4xl font-medium leading-[1.1] tracking-tight sm:text-5xl">
+      Bitcoin Cash smart contract audits
+    </h1>
+    <p class="mt-8 max-w-2xl text-base leading-relaxed text-stone-600">
+      Sighash Labs audits CashScript contracts and CashTokens systems on Bitcoin Cash. We review how contracts
+      constrain each other across a transaction, not just one function at a time.
+    </p>
+    <div class="mt-12 flex flex-wrap items-center gap-4 font-mono text-xs">
+      <a
+        href="mailto:info@sighash.xyz"
+        class="border border-ink bg-ink px-6 py-3 text-paper transition-colors hover:bg-transparent hover:text-ink"
+      >
+        Request an audit
+      </a>
+      <a
+        href="/audits/"
+        class="border border-line px-6 py-3 text-stone-600 transition-colors hover:border-ink/40 hover:text-ink"
+      >
+        Published reports
+      </a>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <h2 class="text-2xl font-medium tracking-tight">What we review</h2>
+      <dl class="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+        {scope.map((item) => (
+          <div>
+            <dt class="font-medium">{item.title}</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-stone-600">{item.copy}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <h2 class="text-2xl font-medium tracking-tight">How we audit</h2>
+      <ol class="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+        {method.map((step, index) => (
+          <li>
+            <p class="label">{String(index + 1).padStart(2, '0')}</p>
+            <h3 class="mt-3 font-medium">{step.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">{step.copy}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <h2 class="text-2xl font-medium tracking-tight">What goes wrong in CashScript covenants</h2>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-stone-600">
+        UTXO contracts fail differently from account-based ones. These are the bug classes we look for first.
+      </p>
+      <dl class="mt-10 grid gap-x-12 gap-y-6 sm:grid-cols-2">
+        {hazards.map(([title, copy]) => (
+          <div class="border-t border-line pt-4">
+            <dt class="font-mono text-sm">{title}</dt>
+            <dd class="mt-2 text-sm leading-relaxed text-stone-600">{copy}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <h2 class="text-2xl font-medium tracking-tight">What you get</h2>
+      <ul class="mt-8 max-w-2xl space-y-3 text-sm leading-relaxed text-stone-600">
+        <li>A report with the scope pinned to exact commits, and each finding's severity, issue, and resolution.</li>
+        <li>Fix verification on every revised commit until each finding is fixed, mitigated, or acknowledged.</li>
+        <li>Publication on this site once you approve it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="mx-auto max-w-5xl px-6 py-16">
+      <h2 class="text-2xl font-medium tracking-tight">Published Bitcoin Cash audits</h2>
+      <div class="mt-8">
+        {reports.map((report) => (
+          <article class="flex flex-col gap-2 border-t border-line py-6 sm:flex-row sm:items-baseline sm:justify-between">
+            <div>
+              <h3 class="font-medium">{report.name}</h3>
+              <p class="mt-1 text-sm text-stone-600">{report.copy}</p>
+            </div>
+            <a
+              href={report.href}
+              class="font-mono text-sm text-emerald-700 transition-colors hover:text-ink"
+            >
+              {report.name} audit report (PDF) →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-20 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-md">
+        <h2 class="text-2xl font-medium leading-snug tracking-tight sm:text-3xl">Starting an audit</h2>
+        <p class="mt-4 text-sm leading-relaxed text-stone-600">
+          Send the repository and commit, any spec or design notes, and the invariants your system relies on.
+        </p>
+      </div>
+      <a href="mailto:info@sighash.xyz" class="font-mono text-sm text-emerald-700 transition-colors hover:text-ink">
+        info@sighash.xyz →
+      </a>
+    </div>
+  </section>
+</BaseLayout>

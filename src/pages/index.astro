@@ -16,11 +16,43 @@ const services = [
   },
 ];
 
+const chains = ['Bitcoin', 'Bitcoin Cash', 'Liquid', 'Arkade', 'Kaspa', 'OPCAT layer', 'Fractal'];
+const chainList = new Intl.ListFormat('en').format(chains);
+const description = `Sighash Labs audits and builds UTXO smart contracts on ${chainList}.`;
+
+const home = new URL('/', Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${home}#org`,
+      name: 'Sighash Labs',
+      alternateName: 'SIGHASH Labs',
+      url: home,
+      logo: new URL('/logo/logo_sighas_labs_colorful_icon.png', Astro.site).href,
+      email: 'info@sighash.xyz',
+      description,
+      sameAs: ['https://x.com/SighashLabs'],
+      knowsAbout: ['Smart contract security audits', 'UTXO covenants', ...chains, 'Bitcoin Script', 'CashScript', 'CashTokens'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      name: 'Sighash Labs',
+      alternateName: 'SIGHASH Labs',
+      url: home,
+      publisher: { '@id': `${home}#org` },
+    },
+  ],
+};
+
 ---
 
 <BaseLayout
-  title="Sighash Labs | UTXO Programmability"
-  description="UTXO smart contract development, consulting, and security audits for Bitcoin, Bitcoin Cash, OPCAT layer, Liquid, Arkade, and Fractal."
+  title="Sighash Labs | UTXO Smart Contract Audits & Development"
+  description={description}
+  jsonLd={jsonLd}
 >
   <section class="relative isolate overflow-hidden">
     <div class="plate" aria-hidden="true">
@@ -30,17 +62,14 @@ const services = [
     </div>
     <div class="relative mx-auto max-w-5xl px-6 pt-28 pb-24 sm:pt-40 sm:pb-32">
       <h1 class="mt-8 text-4xl font-medium leading-[1.1] tracking-tight sm:text-6xl">
-        UTXO programmability<br />for
-        <span class="text-rotator" aria-live="polite">
-          <span class="text-rotator-line">Bitcoin</span>
-          <span class="text-rotator-line">Bitcoin Cash</span>
-          <span class="text-rotator-line">Liquid</span>
-          <span class="text-rotator-line">Arkade</span>
-          <span class="text-rotator-line">Fractal</span>
+        UTXO programmability{' '}<br />for{' '}
+        <span class="text-rotator" aria-live="polite" style={`--n: ${chains.length}`}>
+          {chains.map((chain, i) => <><span class="text-rotator-line" style={`--i: ${i}`}>{chain}</span>{' '}</>)}
         </span>
       </h1>
-      <p class="mt-8 max-w-md text-base leading-relaxed text-stone-600">
-        We design, build, and audit smart contracts and transaction protocols for Bitcoin-like systems.
+      <p class="mt-8 max-w-lg text-base leading-relaxed text-pretty text-stone-600">
+        Sighash Labs is a security audit and development firm for UTXO smart contracts. We design, build, and audit
+        covenants and transaction protocols on {chainList}.
       </p>
       <div class="mt-12 flex flex-wrap items-center gap-4 font-mono text-xs">
         <a
@@ -50,7 +79,7 @@ const services = [
           Start a project
         </a>
         <a
-          href="/audits"
+          href="/audits/"
           class="border border-line px-6 py-3 text-stone-600 transition-colors hover:border-ink/40 hover:text-ink"
         >
           Audit archive

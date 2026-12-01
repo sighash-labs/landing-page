@@ -5,11 +5,15 @@ import logo from '../../public/logo/logo_sighas_labs_colorful_trim.png';
 const {
   title = 'Sighash Labs',
   description = 'Sighash Labs delivers UTXO smart contract development, protocol consulting, and security audits for Bitcoin, Bitcoin Cash, OPCAT layer, and Bitcoin-like systems.',
+  jsonLd,
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og.jpg', Astro.site).href;
 
 const navLinks = [
   { href: '/', label: 'Index' },
-  { href: '/audits', label: 'Audits' },
+  { href: '/audits/', label: 'Audits' },
 ];
 
 const currentPath = Astro.url.pathname?.replace(/\/$/, '') || '/';
@@ -20,10 +24,21 @@ const currentPath = Astro.url.pathname?.replace(/\/$/, '') || '/';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sighash Labs" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sighash Labs: UTXO smart contract audits and development" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@SighashLabs" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <title>{title}</title>
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class="min-h-screen">
     <div class="flex min-h-screen flex-col">

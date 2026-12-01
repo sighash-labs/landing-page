@@ -4,14 +4,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const audits = [
   {
     name: 'FundTokens',
-    description: 'Fixed-basket fund tokens on Bitcoin Cash.',
+    description: 'Fixed-basket fund tokens on Bitcoin Cash, written in CashScript with CashTokens.',
     network: 'Bitcoin Cash',
     status: 'Completed',
     report: '/audits/fundtokens.pdf',
   },
   {
     name: 'ParyonUSD',
-    description: 'Stablecoin protocol on Bitcoin Cash.',
+    description: 'Stablecoin protocol on Bitcoin Cash, written in CashScript.',
     network: 'Bitcoin Cash',
     status: 'Completed',
     report: '/audits/paryonusd.pdf',
@@ -20,8 +20,8 @@ const audits = [
 ---
 
 <BaseLayout
-  title="Audits – Sighash Labs"
-  description="Completed UTXO smart contract and protocol security audits from Sighash Labs."
+  title="Smart Contract Audit Reports | Sighash Labs"
+  description="Published Sighash Labs security audit reports for CashScript smart contracts on Bitcoin Cash, including FundTokens and ParyonUSD."
 >
   <section class="mx-auto max-w-5xl px-6 pt-28 pb-16 sm:pt-36">
     <p class="label">Audit archive</p>
@@ -30,13 +30,15 @@ const audits = [
     </h1>
     <p class="mt-8 max-w-xl text-base leading-relaxed text-stone-600">
       Public reports for UTXO smart contracts and transaction protocols, where clients have approved publication.
+      See how we approach{' '}
+      <a href="/bitcoin-cash-audits/" class="text-emerald-700 underline underline-offset-4 transition-colors hover:text-ink">Bitcoin Cash and CashScript audits</a>.
     </p>
   </section>
 
   <section class="rule">
     <div class="mx-auto max-w-5xl px-6">
       {audits.map((audit) => (
-        <article class="grid gap-6 border-line py-10 sm:grid-cols-[1.5fr_1fr_1fr_auto] sm:items-baseline [&:not(:first-child)]:border-t">
+        <article class="grid gap-6 border-line py-10 sm:grid-cols-[1.5fr_1fr_1fr_1.75fr] sm:items-baseline [&:not(:first-child)]:border-t">
           <div>
             <h2 class="text-lg font-medium">{audit.name}</h2>
             <p class="mt-2 text-sm text-stone-600">{audit.description}</p>
@@ -50,8 +52,11 @@ const audits = [
             <p class="mt-2 text-sm text-stone-700">{audit.status}</p>
           </div>
           {audit.report && (
-            <a href={audit.report} class="font-mono text-sm text-emerald-700 transition-colors hover:text-ink">
-              Report →
+            <a
+              href={audit.report}
+              class="font-mono text-sm text-emerald-700 transition-colors hover:text-ink sm:justify-self-end"
+            >
+              {audit.name} audit report (PDF) →
             </a>
           )}
         </article>
